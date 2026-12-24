@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Opening Blackcat...</title>
+  <title>Blackcat</title>
 
   <!-- Google Analytics Tracking Code -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZ2ZTND4M5"></script>
@@ -11,23 +11,19 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-NZ2ZTND4M5');
+    gtag('config', 'G-NZ2ZTND4M5', { 'transport_type': 'beacon' });
   </script>
-</head>
-<body style="font-family: sans-serif; text-align: center; padding-top: 20vh; background-color: #ffffff; color: #111111;">
-  <h3>Opening Blackcat...</h3>
-  <p style="font-size: 14px; color: #666;">Agar page apne-aap na khule to <a id="fallback-link" href="https://www.blackcat.in" style="color: #000; font-weight: bold;">yahan click karein</a>.</p>
 
   <script>
-    // === YAHAN SE LINK BADLEIN (Abhi website hai, baad mein catalogue ka link daal dena) ===
-    const TARGET_URL = "https://storage.googleapis.com/blackcat-catalog-assets/Catalog/Catalog_Blackcat.pdf";
+    // === YAHAN APNA LINK BADLEIN ===
+    const TARGET_URL = "https://www.blackcat.in";
 
-    document.getElementById("fallback-link").href = TARGET_URL;
-
-    // 1 second wait taaki Google Analytics mein scan track ho sake, fir redirect
+    // Beacon use karne se page band hone par bhi tracking chali jati hai
     setTimeout(function() {
-      window.location.href = TARGET_URL;
-    }, 1000);
+      window.location.replace(TARGET_URL);
+    }, 250);
   </script>
+</head>
+<body style="margin:0; background:#ffffff;">
 </body>
 </html>
